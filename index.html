@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paper &amp; Nib — Checkout</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="brand-name">Paper &amp; Nib</h1>
+      <p class="brand-subtitle">Desk goods &amp; stationery</p>
+    </div>
+  </header>
+
+  <main class="container checkout-layout">
+    <section class="catalog-and-cart" aria-label="Products and cart">
+      <section class="panel" aria-labelledby="products-heading">
+        <h2 id="products-heading" class="section-title">Select items</h2>
+        <ul class="product-list" id="product-list">
+          <li class="product-card" data-product-id="pen">
+            <div class="product-info">
+              <h3 class="product-name">Brass Fountain Pen</h3>
+              <p class="product-price" data-testid="price-pen">$28.00</p>
+            </div>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-add-id="pen"
+              data-testid="add-pen"
+            >
+              Add to cart
+            </button>
+          </li>
+
+          <li class="product-card" data-product-id="notebook">
+            <div class="product-info">
+              <h3 class="product-name">Linen-Bound Notebook</h3>
+              <p class="product-price" data-testid="price-notebook">$16.50</p>
+            </div>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-add-id="notebook"
+              data-testid="add-notebook"
+            >
+              Add to cart
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="panel" aria-labelledby="cart-heading">
+        <h2 id="cart-heading" class="section-title">Your cart</h2>
+        <p id="empty-cart-message" class="empty-state" data-testid="empty-cart-state">
+          Your cart is empty. Add an item above to get started.
+        </p>
+        <ul class="cart-list" id="cart-list" hidden></ul>
+      </section>
+    </section>
+
+    <aside class="order-summary-col" aria-label="Order summary and checkout">
+      <section class="panel summary-panel" aria-labelledby="summary-heading">
+        <h2 id="summary-heading" class="section-title">Order summary</h2>
+
+        <div class="total-row">
+          <span>Order total</span>
+          <strong class="order-total" id="order-total" data-testid="order-total">$0.00</strong>
+        </div>
+
+        <form id="checkout-form" novalidate>
+          <div class="field-group">
+            <label for="customer-name" class="field-label">
+              Full name <span aria-hidden="true">*</span>
+            </label>
+            <input
+              id="customer-name"
+              name="customerName"
+              type="text"
+              class="text-input"
+              autocomplete="name"
+              placeholder="Ada Lovelace"
+              required
+              data-testid="customer-name-input"
+            />
+          </div>
+
+          <div
+            id="validation-error"
+            class="alert alert-error"
+            role="alert"
+            aria-live="assertive"
+            hidden
+            data-testid="validation-error"
+          ></div>
+
+          <button
+            type="submit"
+            id="place-order-btn"
+            class="btn btn-primary btn-full"
+            data-testid="place-order-btn"
+          >
+            Place order
+          </button>
+        </form>
+
+        <div
+          id="order-confirmation"
+          class="alert alert-success"
+          role="status"
+          aria-live="polite"
+          hidden
+          data-testid="order-confirmation"
+        >
+          <p class="confirmation-title">Order confirmed</p>
+          <p class="confirmation-detail">
+            Thank you, <span id="confirmed-name"></span>. Reference:
+            <strong id="order-reference" data-testid="order-reference"></strong>
+          </p>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

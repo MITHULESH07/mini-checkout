@@ -1,0 +1,10 @@
+node_modules/
+tests/
+test-results/
+playwright-report/
+blob-report/
+playwright.config.js
+server.js
+TEST_PLAN.md
+README.md
+.gitignore
